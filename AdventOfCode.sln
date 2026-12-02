@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode.Runner", "Src\AdventOfCode.Runner\AdventOfCode.Runner.csproj", "{07DD76C3-0934-4ECC-98C1-6EF19FB1BC2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode.Common", "Src\AdventOfCode.Common\AdventOfCode.Common.csproj", "{DCEA9049-170B-4BEC-9194-7C9E6B5F2A1E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode.Year2026", "Src\AdventOfCode.Year2026\AdventOfCode.Year2026.csproj", "{7D2CEF86-944E-46FE-9CAE-52E7D316D15D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode.Year2026.Tests", "Tests\AdventOfCode.Year2026.Tests\AdventOfCode.Year2026.Tests.csproj", "{AF68092B-A5F9-4E39-82A7-4C8846F822EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{07DD76C3-0934-4ECC-98C1-6EF19FB1BC2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07DD76C3-0934-4ECC-98C1-6EF19FB1BC2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07DD76C3-0934-4ECC-98C1-6EF19FB1BC2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07DD76C3-0934-4ECC-98C1-6EF19FB1BC2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCEA9049-170B-4BEC-9194-7C9E6B5F2A1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCEA9049-170B-4BEC-9194-7C9E6B5F2A1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCEA9049-170B-4BEC-9194-7C9E6B5F2A1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCEA9049-170B-4BEC-9194-7C9E6B5F2A1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D2CEF86-944E-46FE-9CAE-52E7D316D15D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D2CEF86-944E-46FE-9CAE-52E7D316D15D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D2CEF86-944E-46FE-9CAE-52E7D316D15D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D2CEF86-944E-46FE-9CAE-52E7D316D15D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF68092B-A5F9-4E39-82A7-4C8846F822EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF68092B-A5F9-4E39-82A7-4C8846F822EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF68092B-A5F9-4E39-82A7-4C8846F822EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF68092B-A5F9-4E39-82A7-4C8846F822EC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

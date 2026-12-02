@@ -1,0 +1,22 @@
+﻿using AdventOfCode.Common;
+using AdventOfCode.Common.InputReaders;
+using AdventOfCode.Year2026;
+
+namespace AdventOfCode.Runner;
+
+public class DaySolversFactory {
+    private readonly IInputReader _inputReader;
+    
+    public DaySolversFactory(IInputReader inputReader) {
+        _inputReader = inputReader;
+    }
+    
+    public DaySolver CreateDaySolver(int year, int day) {
+        (int year, int day) date = (year, day);
+
+        return date switch {
+            (2026, 01) => new Day01Solver(_inputReader),
+            _ => throw new ArgumentException($"No solver found for year {year} and day {day}.")
+        };
+    }
+}

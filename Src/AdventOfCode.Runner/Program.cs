@@ -1,0 +1,63 @@
+﻿using System.Net;
+using AdventOfCode.Common;
+using AdventOfCode.Common.InputReaders;
+using AdventOfCode.Runner;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
+
+builder.Services.AddHttpClient(
+    "AdventOfCode",
+    client => {
+        client.BaseAddress = new Uri("https://adventofcode.com");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(
+            "AdventOfCode/1.0"
+        );
+    }
+).ConfigurePrimaryHttpMessageHandler(_ => {
+        var cookies = new CookieContainer();
+
+        cookies.Add(
+            new Uri("https://adventofcode.com"),
+            new Cookie("session", builder.Configuration["AdventOfCode:Session"]!)
+        );
+
+        return new HttpClientHandler {
+            CookieContainer = cookies
+        };
+    }
+);
+
+builder.Services.AddSingleton<IInputReader, AoCInputReader>();
+builder.Services.AddSingleton<DaySolversFactory>();
+
+if (args.Length < 1 || !int.TryParse(args[0], out int year) || year < 2015 || year > 2100) {
+    do {
+        Console.Write("Enter year: ");
+        string? yearInput = Console.ReadLine();
+        _ = int.TryParse(yearInput, out year);
+    } while (year is < 2015 or > 2100);
+}
+
+if (args.Length < 2 || !int.TryParse(args[1], out int day) || day < 1 || day > 25) {
+    do {
+        Console.Write("Enter day: ");
+        string? dayInput = Console.ReadLine();
+        _ = int.TryParse(dayInput, out day);
+    } while (day is < 1 or > 25);
+}
+
+if (args.Length < 3 || !int.TryParse(args[2], out int part) || part < 1 || part > 2) {
+    part = 0; // Run both parts if part is not specified
+}
+
+ServiceProvider provider = builder.Services.BuildServiceProvider();
+var factory = provider.GetRequiredService<DaySolversFactory>();
+DaySolver solver = factory.CreateDaySolver(year, day);
+
+if (part is 1 or 0)
+    Console.WriteLine($"Part 1: {await solver.Part1()}");
+
+if (part is 2 or 0)
+    Console.WriteLine($"Part 2: {await solver.Part2()}");
