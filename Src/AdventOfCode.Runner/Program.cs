@@ -56,8 +56,10 @@ ServiceProvider provider = builder.Services.BuildServiceProvider();
 var factory = provider.GetRequiredService<DaySolversFactory>();
 DaySolver solver = factory.CreateDaySolver(year, day);
 
-if (part is 1 or 0)
+if (part is 1 or 0) {
     Console.WriteLine($"Part 1: {await solver.Part1()}");
+}
 
-if (part is 2 or 0)
+if (part is 2 or 0) {
     Console.WriteLine($"Part 2: {await solver.Part2()}");
+}

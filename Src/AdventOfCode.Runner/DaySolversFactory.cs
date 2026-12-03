@@ -16,6 +16,7 @@ public class DaySolversFactory {
 
         return date switch {
             (2026, 01) => new Day01Solver(_inputReader),
+            (2026, 02) => new Day02Solver(_inputReader),
             _ => throw new ArgumentException($"No solver found for year {year} and day {day}.")
         };
     }
