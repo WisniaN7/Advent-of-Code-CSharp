@@ -13,19 +13,11 @@ public abstract class DaySolver {
     public abstract Task<string> Part1();
     public abstract Task<string> Part2();
     
-    public Task<string> MeasurePartPerformance(int part, out TimeSpan elapsed) {
+    public Task<string> MeasurePartPerformance(Func<Task<string>> action, out TimeSpan elapsed) {
         var stopwatch = Stopwatch.StartNew();
-        
-        Task<string> resultTask = part switch {
-            1 => Part1(),
-            2 => Part2(),
-            _ => throw new ArgumentException("Part must be either 1 or 2.", nameof(part))
-        };
-        
-        resultTask.Wait();
+        string result = action().GetAwaiter().GetResult();
         stopwatch.Stop();
-        
         elapsed = stopwatch.Elapsed;
-        return resultTask;
+        return Task.FromResult(result);
     }
 }

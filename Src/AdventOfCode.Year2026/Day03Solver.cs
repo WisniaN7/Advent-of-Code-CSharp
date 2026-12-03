@@ -46,7 +46,7 @@ public class Day03Solver : DaySolver {
         return squares.ToString();
     }
 
-    private bool[,] ParseInput(string[] lines) {
+    private static bool[,] ParseInput(string[] lines) {
         var grid = new bool[lines.Length, lines[0].Length];
 
         for (var row = 0; row < lines.Length; row++)
