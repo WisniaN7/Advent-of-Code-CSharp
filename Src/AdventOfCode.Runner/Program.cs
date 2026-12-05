@@ -41,13 +41,13 @@ DaySolver solver = factory.CreateDaySolver(year, day);
 if (part is 1 or 0) {
     Console.WriteLine(!useStopwatch
         ? $"Part 1: {await solver.Part1()}"
-        : $"Part 1: {await solver.MeasurePartPerformance(solver.Part1, out TimeSpan part1Time)} | Execution time: {part1Time.TotalMilliseconds} ms");
+        : $"Part 1: {await solver.MeasurePartPerformance(1, out TimeSpan part1Time)} | Execution time: {part1Time.TotalMilliseconds} ms");
 }
 
 if (part is 2 or 0) {
     Console.WriteLine(!useStopwatch
         ? $"Part 2: {await solver.Part2()}"
-        : $"Part 2: {await solver.MeasurePartPerformance(solver.Part2, out TimeSpan part2Time)} | Execution time: {part2Time.TotalMilliseconds} ms");
+        : $"Part 2: {await solver.MeasurePartPerformance(2, out TimeSpan part2Time)} | Execution time: {part2Time.TotalMilliseconds} ms");
 }
 
 return;

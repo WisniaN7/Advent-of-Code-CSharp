@@ -6,10 +6,9 @@ namespace AdventOfCode.Year2026;
 public class Day02Solver : DaySolver {
     private readonly Dictionary<char, int> _waypointToIndex = new() { { 'r', 0 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 }, { 'b', 4 }, { 'v', 5 } };
 
-    public Day02Solver(IInputReader inputReader) : base(inputReader) { }
+    public Day02Solver(IInputReader inputReader) : base(inputReader, 2026, 2) { }
 
-    public override async Task<string> Part1() {
-        string[] lines = await _inputReader.GetInput(2026, 2);
+    protected override string Part1(string[] lines) {
         string instructions = lines[0];
         var distance = 0;
         var currentWaypoint = 'r';
@@ -22,8 +21,7 @@ public class Day02Solver : DaySolver {
         return distance.ToString();
     }
 
-    public override async Task<string> Part2() {
-        string[] lines = await _inputReader.GetInput(2026, 2);
+    protected override string Part2(string[] lines) {
         string instructions = lines[0];
         Dictionary<char, int> waypointToDistance = new() { { 'r', 6 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 }, { 'b', 4 }, { 'v', 5 } };
         var waypointBuckets = new int[6];

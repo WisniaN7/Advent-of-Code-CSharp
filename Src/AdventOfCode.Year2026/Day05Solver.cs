@@ -5,10 +5,10 @@ using AdventOfCode.Year2026.Day05;
 namespace AdventOfCode.Year2026;
 
 public class Day05Solver : DaySolver {
-    public Day05Solver(IInputReader inputReader) : base(inputReader) { }
+    public Day05Solver(IInputReader inputReader) : base(inputReader, 2026, 5) { }
 
-    public override async Task<string> Part1() {
-        ICommand[] commands = await GetCommands();
+    protected override string Part1(string[] lines) {
+        ICommand[] commands = GetCommands(lines);
         HashSet<int> uniqueNumbers = [];
 
         foreach (ICommand commandA in commands) {
@@ -27,8 +27,8 @@ public class Day05Solver : DaySolver {
         return uniqueNumbers.Sum().ToString();
     }
 
-    public override async Task<string> Part2() {
-        ICommand[] commands = await GetCommands();
+    protected override string Part2(string[] lines) {
+        ICommand[] commands = GetCommands(lines);
         Queue<(int, ICommand)> commandQueue = new(commands.Select(c => (0, c)));
         HashSet<int> uniqueNumbers = [];
 
@@ -47,8 +47,7 @@ public class Day05Solver : DaySolver {
         return uniqueNumbers.Sum().ToString();
     }
 
-    private async Task<ICommand[]> GetCommands() {
-        string[] lines = await _inputReader.GetInput(2026, 5);
+    private static ICommand[] GetCommands(string[] lines) {
         string line = lines[0];
 
         string[] buttons = line.Split(' ').Select(s => s.Trim('[', ']')).ToArray();

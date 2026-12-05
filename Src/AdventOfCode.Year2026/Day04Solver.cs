@@ -4,15 +4,13 @@ using AdventOfCode.Common.InputReaders;
 namespace AdventOfCode.Year2026;
 
 public class Day04Solver : DaySolver {
-    public Day04Solver(IInputReader inputReader) : base(inputReader) { }
+    public Day04Solver(IInputReader inputReader) : base(inputReader, 2026, 4) { }
 
-    public override async Task<string> Part1() {
-        string[] lines = await _inputReader.GetInput(2026, 4);
+    protected override string Part1(string[] lines) {
         return lines.Sum(GetPatternLength).ToString();
     }
     
-    public override async Task<string> Part2() {
-        string[] lines = await _inputReader.GetInput(2026, 4);
+    protected override string Part2(string[] lines) {
         string line = string.Join("", lines);
         return GetPatternLength(line).ToString();
     }

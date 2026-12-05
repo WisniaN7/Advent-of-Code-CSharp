@@ -4,10 +4,9 @@ using AdventOfCode.Common.InputReaders;
 namespace AdventOfCode.Year2026;
 
 public class Day03Solver : DaySolver {
-    public Day03Solver(IInputReader inputReader) : base(inputReader) { }
+    public Day03Solver(IInputReader inputReader) : base(inputReader, 2026, 3) { }
 
-    public override async Task<string> Part1() {
-        string[] lines = await _inputReader.GetInput(2026, 3);
+    protected override string Part1(string[] lines) {
         bool[,] grid = ParseInput(lines);
 
         var squares = 0;
@@ -25,8 +24,7 @@ public class Day03Solver : DaySolver {
         return squares.ToString();
     }
 
-    public override async Task<string> Part2() {
-        string[] lines = await _inputReader.GetInput(2026, 3);
+    protected override string Part2(string[] lines) {
         bool[,] grid = ParseInput(lines);
 
         var squares = 0;

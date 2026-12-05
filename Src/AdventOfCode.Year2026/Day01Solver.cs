@@ -4,10 +4,9 @@ using AdventOfCode.Common.InputReaders;
 namespace AdventOfCode.Year2026;
 
 public class Day01Solver : DaySolver {
-    public Day01Solver(IInputReader inputReader) : base(inputReader) { }
+    public Day01Solver(IInputReader inputReader) : base(inputReader, 2026, 1) { }
 
-    public override async Task<string> Part1() {
-        string[] lines = await _inputReader.GetInput(2026, 1);
+    protected override string Part1(string[] lines) {
         IEnumerable<int> ids = lines.Select(int.Parse);
         SortedDictionary<int, int> idFrequencies = new();
 
@@ -24,8 +23,7 @@ public class Day01Solver : DaySolver {
         return result.ToString();
     }
 
-    public override async Task<string> Part2() {
-        string[] lines = await _inputReader.GetInput(2026, 1);
+    protected override string Part2(string[] lines) {
         IEnumerable<int> ids = lines.Select(int.Parse);
         SortedDictionary<int, int> idFrequencies = new();
 
