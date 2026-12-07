@@ -4,5 +4,6 @@
     &lt;TestId&gt;xUnit::AF68092B-A5F9-4E39-82A7-4C8846F822EC::net10.0::AdventOfCode.Year2026.Tests.Day05SolverTests.Part1_ReturnsExpectedResult&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::AF68092B-A5F9-4E39-82A7-4C8846F822EC::net10.0::AdventOfCode.Year2026.Tests.Day05SolverTests.Part2_ReturnsExpectedResult&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::AF68092B-A5F9-4E39-82A7-4C8846F822EC::net10.0::AdventOfCode.Year2026.Tests.Day06SolverTests.Part1_ReturnsExpectedResult&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::AF68092B-A5F9-4E39-82A7-4C8846F822EC::net10.0::AdventOfCode.Year2026.Tests.Day07SolverTests.Part1_ReturnsExpectedResult&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

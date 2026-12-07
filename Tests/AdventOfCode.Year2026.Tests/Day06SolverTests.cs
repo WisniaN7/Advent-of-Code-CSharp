@@ -12,7 +12,7 @@ public class Day06SolverTests {
     }
     
     [Theory]
-    [InlineData("Day06.txt", "35332647")]
+    [InlineData("Day06.txt", "12,22")]
     public async Task Part2_ReturnsExpectedResult(string inputFilePath, string answer) {
         var inputReader = new FileInputReader(inputFilePath);
         
