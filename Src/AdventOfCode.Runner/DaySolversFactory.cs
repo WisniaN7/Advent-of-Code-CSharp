@@ -23,6 +23,7 @@ public class DaySolversFactory {
             (2026, 06) => new Day06Solver(_inputReader),
             (2026, 07) => new Day07Solver(_inputReader),
             (2026, 08) => new Day08Solver(_inputReader),
+            (2026, 09) => new Day09Solver(_inputReader),
             _ => throw new ArgumentException($"No solver found for year {year} and day {day}.")
         };
     }

@@ -1,4 +1,5 @@
 ﻿using AdventOfCode.Common;
+using AdventOfCode.Common.Helpers;
 using AdventOfCode.Common.InputReaders;
 using AdventOfCode.Year2026.Day06;
 
