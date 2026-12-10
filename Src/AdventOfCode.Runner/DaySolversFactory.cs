@@ -1,30 +1,36 @@
-﻿using AdventOfCode.Common;
-using AdventOfCode.Common.InputReaders;
-using AdventOfCode.Year2026;
+﻿using System.Reflection;
+using AdventOfCode.Common;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AdventOfCode.Runner;
 
 public class DaySolversFactory {
-    private readonly IInputReader _inputReader;
+    private readonly Dictionary<(int Year, int Day), DaySolver> _solvers = new();
     
-    public DaySolversFactory(IInputReader inputReader) {
-        _inputReader = inputReader;
+    public DaySolversFactory(IServiceProvider serviceProvider, params Assembly[] assemblies) {
+        foreach (Assembly assembly in assemblies) {
+            IEnumerable<Type> types = assembly.GetTypes()
+                .Where(t => t is { IsClass: true, IsAbstract: false })
+                .Where(t => typeof(DaySolver).IsAssignableFrom(t));
+
+            foreach (Type solverType in types) {
+                if (ActivatorUtilities.CreateInstance(serviceProvider, solverType) is not DaySolver solver)
+                    continue;
+
+                (int Year, int Day) key = (solver.year, solver.day);
+                
+                if (!_solvers.TryAdd(key, solver))
+                    throw new InvalidOperationException($"Duplicate solver for {solver.year}, day {solver.day}");
+            }
+        }
     }
-    
+
     public DaySolver CreateDaySolver(int year, int day) {
         (int year, int day) date = (year, day);
+        
+        if (!_solvers.TryGetValue(date, out DaySolver? solver))
+            throw new InvalidOperationException($"No solver found for {year}, day {day}");
 
-        return date switch {
-            (2026, 01) => new Day01Solver(_inputReader),
-            (2026, 02) => new Day02Solver(_inputReader),
-            (2026, 03) => new Day03Solver(_inputReader),
-            (2026, 04) => new Day04Solver(_inputReader),
-            (2026, 05) => new Day05Solver(_inputReader),
-            (2026, 06) => new Day06Solver(_inputReader),
-            (2026, 07) => new Day07Solver(_inputReader),
-            (2026, 08) => new Day08Solver(_inputReader),
-            (2026, 09) => new Day09Solver(_inputReader),
-            _ => throw new ArgumentException($"No solver found for year {year} and day {day}.")
-        };
+        return solver;
     }
 }

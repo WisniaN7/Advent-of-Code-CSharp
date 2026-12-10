@@ -2,6 +2,7 @@
 using AdventOfCode.Common;
 using AdventOfCode.Common.InputReaders;
 using AdventOfCode.Runner;
+using AdventOfCode.Year2026;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -31,6 +32,7 @@ builder.Services.AddHttpClient(
 
 builder.Services.AddSingleton<IInputReader, AoCInputReader>();
 builder.Services.AddSingleton<DaySolversFactory>();
+builder.Services.AddSingleton<DaySolversFactory>(sp => new DaySolversFactory(sp, typeof(Day01Solver).Assembly));
 
 (int year, int day, int part, bool useStopwatch) = GetArguments(args);
 
