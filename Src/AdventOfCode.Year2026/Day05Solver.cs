@@ -4,9 +4,7 @@ using AdventOfCode.Year2026.Day05;
 
 namespace AdventOfCode.Year2026;
 
-public class Day05Solver : DaySolver {
-    public Day05Solver(IInputReader inputReader) : base(inputReader, 2026, 5) { }
-
+public class Day05Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 5) {
     protected override string Part1(string[] lines) {
         ICommand[] commands = GetCommands(lines);
         HashSet<int> uniqueNumbers = [];

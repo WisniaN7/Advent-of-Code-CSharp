@@ -4,9 +4,7 @@ using AdventOfCode.Common.InputReaders;
 
 namespace AdventOfCode.Year2026;
 
-public class Day08Solver : DaySolver {
-    public Day08Solver(IInputReader inputReader) : base(inputReader, 2026, 8) { }
-
+public class Day08Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 8) {
     protected override string Part1(string[] lines) {
         string seed = lines[0].Split(':', StringSplitOptions.TrimEntries)[1];
         int startIndex = int.Parse(lines[1].Split(':', StringSplitOptions.TrimEntries)[1]);

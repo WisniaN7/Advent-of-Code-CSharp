@@ -3,10 +3,8 @@ using AdventOfCode.Common.InputReaders;
 
 namespace AdventOfCode.Year2026;
 
-public class Day02Solver : DaySolver {
+public class Day02Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 2) {
     private readonly Dictionary<char, int> _waypointToIndex = new() { { 'r', 0 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 }, { 'b', 4 }, { 'v', 5 } };
-
-    public Day02Solver(IInputReader inputReader) : base(inputReader, 2026, 2) { }
 
     protected override string Part1(string[] lines) {
         string instructions = lines[0];

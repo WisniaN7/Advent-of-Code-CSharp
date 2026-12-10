@@ -4,7 +4,7 @@ using AdventOfCode.Common.InputReaders;
 
 namespace AdventOfCode.Year2026;
 
-public class Day09Solver : DaySolver {
+public class Day09Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 9) {
     private readonly Dictionary<char, Direction> _traceConnections = new() {
         { '|', Direction.Up | Direction.Down },
         { '-', Direction.Left | Direction.Right },
@@ -13,8 +13,6 @@ public class Day09Solver : DaySolver {
         { 'L', Direction.Up | Direction.Right },
         { 'J', Direction.Up | Direction.Left },
     };
-
-    public Day09Solver(IInputReader inputReader) : base(inputReader, 2026, 9) { }
 
     protected override string Part1(string[] lines) {
         char[,] grid = ParseInput(lines);
@@ -49,6 +47,10 @@ public class Day09Solver : DaySolver {
         return CalculatePrintTime(grid).ToString();
     }
 
+    protected override string Part2(string[] lines) {
+        return string.Empty;
+    }
+
     private void CheckNeighbor(int row, int col, Direction currentDirection, Direction neighborDirection, char[,] grid, ref Direction forbidden, ref Direction required) {
         if (row < 0 || row >= grid.GetLength(0) || col < 0 || col >= grid.GetLength(1)) {
             forbidden |= currentDirection;
@@ -67,10 +69,6 @@ public class Day09Solver : DaySolver {
             required |= currentDirection;
         else
             forbidden |= currentDirection;
-    }
-
-    protected override string Part2(string[] lines) {
-        return string.Empty;
     }
 
     private static char[,] ParseInput(string[] lines) {

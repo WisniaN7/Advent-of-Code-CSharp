@@ -3,9 +3,7 @@ using AdventOfCode.Common.InputReaders;
 
 namespace AdventOfCode.Year2026;
 
-public class Day01Solver : DaySolver {
-    public Day01Solver(IInputReader inputReader) : base(inputReader, 2026, 1) { }
-
+public class Day01Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 1) {
     protected override string Part1(string[] lines) {
         IEnumerable<int> ids = lines.Select(int.Parse);
         SortedDictionary<int, int> idFrequencies = new();

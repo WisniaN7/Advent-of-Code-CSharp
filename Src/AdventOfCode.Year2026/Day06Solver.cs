@@ -5,12 +5,10 @@ using AdventOfCode.Year2026.Day06;
 
 namespace AdventOfCode.Year2026;
 
-public class Day06Solver : DaySolver {
+public class Day06Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 6) {
     public (int x, int y) Light1 { private get; set; } = (47, 30);
     public (int x, int y) Light2 { private get; set; } = (29, 59);
     public (int x, int y) Light3 { private get; set; } = (56, 35);
-
-    public Day06Solver(IInputReader inputReader) : base(inputReader, 2026, 6) { }
 
     protected override string Part1(string[] lines) {
         HashSet<Node> nodes = BuildNeighborGraph(lines);

@@ -4,9 +4,7 @@ using AdventOfCode.Year2026.Day07;
 
 namespace AdventOfCode.Year2026;
 
-public class Day07Solver : DaySolver {
-    public Day07Solver(IInputReader inputReader) : base(inputReader, 2026, 7) { }
-
+public class Day07Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 7) {
     protected override string Part1(string[] lines) {
         Dictionary<string, IPoint?> map = new();
 

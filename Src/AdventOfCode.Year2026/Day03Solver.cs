@@ -3,9 +3,7 @@ using AdventOfCode.Common.InputReaders;
 
 namespace AdventOfCode.Year2026;
 
-public class Day03Solver : DaySolver {
-    public Day03Solver(IInputReader inputReader) : base(inputReader, 2026, 3) { }
-
+public class Day03Solver(IInputReader inputReader) : DaySolver(inputReader, 2026, 3) {
     protected override string Part1(string[] lines) {
         bool[,] grid = ParseInput(lines);
 
